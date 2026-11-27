@@ -126,6 +126,11 @@ func TestForwardersAreIdentity(t *testing.T) {
 		b0, b1 := ops.ErodeRaster(ops.AsRaster(fwdImage()), 1)
 		check("ErodeRaster", []any{a0, a1}, []any{b0, b1})
 	}
+	{
+		a0, a1 := ExposureFusion([]image.Image{fwdImage(), fwdImage()})
+		b0, b1 := ops.ExposureFusion([]image.Image{fwdImage(), fwdImage()})
+		check("ExposureFusion", []any{a0, a1}, []any{b0, b1})
+	}
 	check("FlipHorizontal", []any{FlipHorizontal(fwdImage())}, []any{ops.FlipHorizontal(fwdImage())})
 	check("FlipHorizontalRaster", []any{FlipHorizontalRaster(ops.AsRaster(fwdImage()))}, []any{ops.FlipHorizontalRaster(ops.AsRaster(fwdImage()))})
 	check("FlipVertical", []any{FlipVertical(fwdImage())}, []any{ops.FlipVertical(fwdImage())})

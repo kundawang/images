@@ -218,6 +218,18 @@ Geometry:
   Build transforms with `images.Identity/Translation/Scaling/Rotation` and
   compose them with `.Then(...)`; invert with `.Invert()`.
 
+Combining images:
+
+- `images.ExposureFusion(imgs)` — multi-exposure fusion of already-aligned
+  images with identical bounds (Mertens, Kautz & Reeth 2007's well-exposedness
+  term). Each pixel is weighted by how close its luminance is to mid-grey, so
+  the short exposures speak in the highlights and the long ones in the shadows
+  instead of a plain average clipping either end; the weight maps are
+  Gaussian-smoothed before blending so the hand-over between exposures ramps
+  rather than seams. Alpha participates in the weights, the result is an
+  ordinary `*image.RGBA` for `Encode`/`Save`, and a single input comes back
+  byte-for-byte equal.
+
 ### Example
 
 ```go

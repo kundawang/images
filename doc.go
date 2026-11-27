@@ -42,6 +42,14 @@
 // and grey_dilation) and the derived Open and Close. On binary 0/255 images
 // these reduce to ordinary binary morphology.
 //
+// ExposureFusion combines several already-aligned images of the same scene,
+// each taken at a different exposure: per-pixel weights favour the input
+// closest to mid-grey luminance (Mertens, Kautz and Reeth's well-exposedness
+// term), Gaussian-smoothed so transitions between exposures have no hard seam,
+// and alpha-weighted so transparent regions stay transparent. A single input
+// returns an equal-valued copy and the result is an ordinary *image.RGBA that
+// Encode or Save can write directly.
+//
 // The operations are implemented in the codec-free subpackage
 // github.com/go-images/images/ops and forwarded here under the same names.
 // A program that only processes pixels should import ops: importing this

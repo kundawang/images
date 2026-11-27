@@ -160,6 +160,11 @@ func ErodeRaster(src *raster.Image, radius int) (*raster.Image, error) {
 	return ops.ErodeRaster(src, radius)
 }
 
+// ExposureFusion forwards to [ops.ExposureFusion], the codec-free implementation.
+func ExposureFusion(imgs []image.Image) (*image.RGBA, error) {
+	return ops.ExposureFusion(imgs)
+}
+
 // FlipHorizontal forwards to [ops.FlipHorizontal], the codec-free implementation.
 func FlipHorizontal(img image.Image) *image.RGBA {
 	return ops.FlipHorizontal(img)
