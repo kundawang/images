@@ -136,6 +136,20 @@ Morphology (grayscale square element, also binary on 0/255 images):
 - `images.Erode(img, r)` / `images.Dilate(img, r)` — local min / max
 - `images.Open(img, r)` / `images.Close(img, r)` — erode→dilate / dilate→erode
 
+Segmentation:
+
+- `images.SLIC(img, segments, compactness)` — SLIC-style superpixels (Achanta
+  et al. 2012): grid-seeded k-means over a combined colour/position distance,
+  followed by a connectivity pass so every returned label is one 4-connected
+  region. Returns a `*images.Superpixels` whose `Labels` align pixel-for-pixel
+  with the image's `Bounds` (non-zero `Min` included), with per-segment
+  `Counts` and `Centers`; labels are contiguous from 0. Colour distance runs
+  over premultiplied RGBA with alpha as a fourth channel, so a transparent
+  background is its own colour rather than a special case. The same inputs
+  always produce the same labels. Errors on a non-positive segment count, a
+  non-positive or non-finite compactness, or an empty image; the input is not
+  modified.
+
 Geometry:
 
 - `images.Resize(img, w, h, mode)` — `images.NearestNeighbor`, `images.Bilinear`,

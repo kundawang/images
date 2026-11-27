@@ -204,6 +204,11 @@ func TestForwardersAreIdentity(t *testing.T) {
 		b0, b1 := ops.SkewAngle(fwdSkewPage(), SkewOptions{})
 		check("SkewAngle", []any{a0, a1}, []any{b0, b1})
 	}
+	{
+		a0, a1 := SLIC(fwdImage(), 2, 10)
+		b0, b1 := ops.SLIC(fwdImage(), 2, 10)
+		check("SLIC", []any{a0, a1}, []any{b0, b1})
+	}
 	check("Sobel", []any{Sobel(fwdImage())}, []any{ops.Sobel(fwdImage())})
 	check("SobelMag", []any{SobelMag(fwdImage())}, []any{ops.SobelMag(fwdImage())})
 	check("SobelMagRaster", []any{SobelMagRaster(ops.AsRaster(fwdImage()))}, []any{ops.SobelMagRaster(ops.AsRaster(fwdImage()))})

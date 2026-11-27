@@ -32,6 +32,9 @@ type SkewCriterion = ops.SkewCriterion
 // SkewOptions is [ops.SkewOptions].
 type SkewOptions = ops.SkewOptions
 
+// Superpixels is [ops.Superpixels].
+type Superpixels = ops.Superpixels
+
 // The constants of [ops], under their names here.
 const (
 	AdjacentDifference = ops.AdjacentDifference
@@ -368,6 +371,11 @@ func SharpenRaster(src *raster.Image) *raster.Image {
 // SkewAngle forwards to [ops.SkewAngle], the codec-free implementation.
 func SkewAngle(img image.Image, opt SkewOptions) (float64, error) {
 	return ops.SkewAngle(img, opt)
+}
+
+// SLIC forwards to [ops.SLIC], the codec-free implementation.
+func SLIC(img image.Image, segments int, compactness float64) (*Superpixels, error) {
+	return ops.SLIC(img, segments, compactness)
 }
 
 // Sobel forwards to [ops.Sobel], the codec-free implementation.
