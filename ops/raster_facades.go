@@ -243,3 +243,15 @@ func CropRaster(src *raster.Image, r image.Rectangle) (*raster.Image, error) {
 	}
 	return AsRaster(out), nil
 }
+
+// CorrectChromaticAberrationRaster is the raster-typed façade for
+// CorrectChromaticAberration; it propagates its error for an empty image, a
+// centre outside the image, a non-finite coefficient, or an unknown
+// interpolation or border mode.
+func CorrectChromaticAberrationRaster(src *raster.Image, opt ChromaticAberrationOptions) (*raster.Image, error) {
+	out, err := CorrectChromaticAberration(AsRGBA(src), opt)
+	if err != nil {
+		return nil, err
+	}
+	return AsRaster(out), nil
+}

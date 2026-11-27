@@ -42,6 +42,11 @@
 // and grey_dilation) and the derived Open and Close. On binary 0/255 images
 // these reduce to ordinary binary morphology.
 //
+// Geometric correction also covers lateral (radial) chromatic aberration:
+// CorrectChromaticAberration resamples the red and blue channels about an
+// optical centre so that they line up with the green reference, using the same
+// Interp and BorderMode options as Warp.
+//
 // The operations are implemented in the codec-free subpackage
 // github.com/go-images/images/ops and forwarded here under the same names.
 // A program that only processes pixels should import ops: importing this

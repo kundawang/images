@@ -189,6 +189,21 @@ Geometry:
 - `images.Rotate(img, angleDegrees, resize)` — arbitrary-angle rotation about the
   centre, bilinear, matching `skimage.transform.rotate` (byte-for-byte;
   `resize=true` grows the canvas to fit, sized exactly as scikit-image does)
+- `images.CorrectChromaticAberration(img, images.ChromaticAberrationOptions{...})` —
+  undo lateral (radial) chromatic aberration: green is the reference and never
+  moves, while red and blue are resampled at `p + k*(p-c)` for their own
+  coefficients `k` about the centre `c`, with `Interp`
+  (`InterpNearest`/`InterpBilinear`). The coefficients are the displacement per
+  unit radius, so the red fringe of a synthetic line shifted outwards by one
+  pixel at distance *d* is straightened by `Red = 1/d`, and the green peak is
+  unmoved. `Mode` picks the out-of-image rule: `BorderEdge` replicates the edge
+  pixel, `BorderConstant` treats the outside as transparent. Samples are
+  alpha-weighted, so a transparent pixel never injects colour into a neighbour
+  and no dark fringe appears at an edge; alpha and the output Bounds are the
+  input's, and the input is not modified. Zero coefficients are a pixel-for-pixel
+  copy. An empty image, a centre outside the image, a NaN or infinite
+  coefficient, or an unknown interpolation/border mode is refused with an error
+  (`ErrChromaticAberrationEmpty`, `…Center`, `…Coefficient`, `…Mode`).
 - `images.SkewAngle(img, images.SkewOptions{})` — how far a scanned page is
   tilted, in degrees, in `Rotate`'s own convention: a page produced by
   `Rotate(img, a, …)` measures `a`. Baird's method (*The skew angle of printed

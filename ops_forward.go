@@ -17,6 +17,9 @@ type Affine = ops.Affine
 // BorderMode is [ops.BorderMode].
 type BorderMode = ops.BorderMode
 
+// ChromaticAberrationOptions is [ops.ChromaticAberrationOptions].
+type ChromaticAberrationOptions = ops.ChromaticAberrationOptions
+
 // Interp is [ops.Interp].
 type Interp = ops.Interp
 
@@ -49,10 +52,14 @@ const (
 
 // The errors of [ops], under their names here.
 var (
-	ErrSkewAtLimit = ops.ErrSkewAtLimit
-	ErrSkewBlank   = ops.ErrSkewBlank
-	ErrSkewEmpty   = ops.ErrSkewEmpty
-	ErrSkewOptions = ops.ErrSkewOptions
+	ErrChromaticAberrationCenter      = ops.ErrChromaticAberrationCenter
+	ErrChromaticAberrationCoefficient = ops.ErrChromaticAberrationCoefficient
+	ErrChromaticAberrationEmpty       = ops.ErrChromaticAberrationEmpty
+	ErrChromaticAberrationMode        = ops.ErrChromaticAberrationMode
+	ErrSkewAtLimit                    = ops.ErrSkewAtLimit
+	ErrSkewBlank                      = ops.ErrSkewBlank
+	ErrSkewEmpty                      = ops.ErrSkewEmpty
+	ErrSkewOptions                    = ops.ErrSkewOptions
 )
 
 // AdjustBrightness forwards to [ops.AdjustBrightness], the codec-free implementation.
@@ -123,6 +130,16 @@ func Convolve(img image.Image, k Kernel) (*image.RGBA, error) {
 // ConvolveRaster forwards to [ops.ConvolveRaster], the codec-free implementation.
 func ConvolveRaster(src *raster.Image, k Kernel) (*raster.Image, error) {
 	return ops.ConvolveRaster(src, k)
+}
+
+// CorrectChromaticAberration forwards to [ops.CorrectChromaticAberration], the codec-free implementation.
+func CorrectChromaticAberration(img image.Image, opt ChromaticAberrationOptions) (*image.RGBA, error) {
+	return ops.CorrectChromaticAberration(img, opt)
+}
+
+// CorrectChromaticAberrationRaster forwards to [ops.CorrectChromaticAberrationRaster], the codec-free implementation.
+func CorrectChromaticAberrationRaster(src *raster.Image, opt ChromaticAberrationOptions) (*raster.Image, error) {
+	return ops.CorrectChromaticAberrationRaster(src, opt)
 }
 
 // Crop forwards to [ops.Crop], the codec-free implementation.

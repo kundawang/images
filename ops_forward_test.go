@@ -92,6 +92,16 @@ func TestForwardersAreIdentity(t *testing.T) {
 		check("ConvolveRaster", []any{a0, a1}, []any{b0, b1})
 	}
 	{
+		a0, a1 := CorrectChromaticAberration(fwdImage(), ChromaticAberrationOptions{Center: image.Pt(2, 2), Red: 0.1, Blue: -0.1, Interp: InterpBilinear, Mode: BorderEdge})
+		b0, b1 := ops.CorrectChromaticAberration(fwdImage(), ops.ChromaticAberrationOptions{Center: image.Pt(2, 2), Red: 0.1, Blue: -0.1, Interp: ops.InterpBilinear, Mode: ops.BorderEdge})
+		check("CorrectChromaticAberration", []any{a0, a1}, []any{b0, b1})
+	}
+	{
+		a0, a1 := CorrectChromaticAberrationRaster(ops.AsRaster(fwdImage()), ChromaticAberrationOptions{Center: image.Pt(2, 2), Red: 0.1, Blue: -0.1, Interp: InterpBilinear, Mode: BorderEdge})
+		b0, b1 := ops.CorrectChromaticAberrationRaster(ops.AsRaster(fwdImage()), ops.ChromaticAberrationOptions{Center: image.Pt(2, 2), Red: 0.1, Blue: -0.1, Interp: ops.InterpBilinear, Mode: ops.BorderEdge})
+		check("CorrectChromaticAberrationRaster", []any{a0, a1}, []any{b0, b1})
+	}
+	{
 		a0, a1 := Crop(fwdImage(), image.Rect(0, 0, 2, 2))
 		b0, b1 := ops.Crop(fwdImage(), image.Rect(0, 0, 2, 2))
 		check("Crop", []any{a0, a1}, []any{b0, b1})
