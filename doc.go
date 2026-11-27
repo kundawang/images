@@ -42,6 +42,11 @@
 // and grey_dilation) and the derived Open and Close. On binary 0/255 images
 // these reduce to ordinary binary morphology.
 //
+// MatchTemplate locates a small grayscale template inside a larger image by
+// zero-mean normalised cross-correlation — invariant to brightness shifts and
+// positive gains, so the same icon is found on backgrounds of any brightness —
+// with optional alpha masking and non-overlapping top-N results.
+//
 // docs/perf.md reports honest go-images-vs-scikit-image/SciPy benchmarks and
 // correctness checks for the hot operations.
 package images
