@@ -174,6 +174,11 @@ func TestForwardersAreIdentity(t *testing.T) {
 	check("OtsuThreshold", []any{OtsuThreshold(fwdImage())}, []any{ops.OtsuThreshold(fwdImage())})
 	check("Prewitt", []any{Prewitt(fwdImage())}, []any{ops.Prewitt(fwdImage())})
 	check("PrewittRaster", []any{PrewittRaster(ops.AsRaster(fwdImage()))}, []any{ops.PrewittRaster(ops.AsRaster(fwdImage()))})
+	{
+		a0, a1 := PolarUnwrap(fwdImage(), 1.5, 1.5, 0.5, 2.5, 8, 6, Interp(1))
+		b0, b1 := ops.PolarUnwrap(fwdImage(), 1.5, 1.5, 0.5, 2.5, 8, 6, Interp(1))
+		check("PolarUnwrap", []any{a0, a1}, []any{b0, b1})
+	}
 	check("RGBToHSV", []any{RGBToHSV(fwdImage())}, []any{ops.RGBToHSV(fwdImage())})
 	check("RGBToHSVRaster", []any{RGBToHSVRaster(ops.AsRaster(fwdImage()))}, []any{ops.RGBToHSVRaster(ops.AsRaster(fwdImage()))})
 	{

@@ -217,6 +217,18 @@ Geometry:
   (order 1); `mode` is `BorderConstant` (fill with `cval`) or `BorderEdge`.
   Build transforms with `images.Identity/Translation/Scaling/Rotation` and
   compose them with `.Then(...)`; invert with `.Invert()`.
+- `images.PolarUnwrap(img, cx, cy, rInner, rOuter, outW, outH, interp)` —
+  polar (annulus) unwrapping, which no affine warp can do: the ring band about
+  `(cx, cy)` between the two radii is resampled onto a rectangle. The
+  horizontal axis runs once around the full turn — column 0 is the `+x` (east)
+  ray and the angle increases counter-clockwise, in the `math.Atan2`
+  handedness — and the vertical axis runs from `rInner` at row 0 to `rOuter`
+  at the last row. The map is periodic in the column, so content continuous
+  around the ring joins seamlessly between the last and first column; samples
+  outside the source rectangle and transparent pixels use the same zeroed,
+  transparent fill as `Warp` (never a canvas-edge wrap). Returns an error for
+  non-positive output dimensions, negative/non-finite radii, `rOuter <
+  rInner`, or an unsupported interpolation.
 
 ### Example
 

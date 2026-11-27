@@ -280,6 +280,11 @@ func PrewittRaster(src *raster.Image) *raster.Image {
 	return ops.PrewittRaster(src)
 }
 
+// PolarUnwrap forwards to [ops.PolarUnwrap], the codec-free implementation.
+func PolarUnwrap(img image.Image, cx, cy, rInner, rOuter float64, outW, outH int, interp Interp) (*image.RGBA, error) {
+	return ops.PolarUnwrap(img, cx, cy, rInner, rOuter, outW, outH, interp)
+}
+
 // RGBToHSV forwards to [ops.RGBToHSV], the codec-free implementation.
 func RGBToHSV(img image.Image) *image.RGBA {
 	return ops.RGBToHSV(img)
