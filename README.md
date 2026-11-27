@@ -142,6 +142,20 @@ Filters:
 - `images.Median(img, radius)` — square median (matches `scipy.ndimage.median_filter`, `mode="nearest"`)
 - `images.UnsharpMask(img, radius, amount)` — sharpen via `src + amount*(src − blur)` (matches `skimage.filters.unsharp_mask`)
 - `images.Sharpen(img)` — `UnsharpMask(img, 1.0, 1.0)`
+- `images.AnisotropicDiffusion(img, iterations, lambda, kappa)` —
+  Perona–Malik anisotropic diffusion: smooths small noise while keeping edges.
+  The conductance `exp(-(d/kappa)²)` is derived from the Rec. 601 luminance
+  difference `d` between a pixel and each of its four neighbours and is shared by
+  R, G and B (alpha preserved), so a strong edge is barely crossed while flat
+  texture is smoothed — where `GaussianBlur` and `BoxBlur` smear every transition
+  equally. `iterations` is the number of rounds, `lambda` the step (must be in
+  `(0, 1/4]` for the explicit scheme to be stable) and `kappa` the
+  edge-sensitivity scale on the `[0,255]` luminance range (small stops at faint
+  edges, large approaches a plain blur). Borders use clamp-to-edge addressing, a
+  constant image is unchanged, each channel stays in `[0,255]`, and the input is
+  never modified. A non-positive `iterations`, a `lambda` outside `(0, 1/4]`, or
+  a non-positive or non-finite `kappa` is refused with an
+  `images.ErrAnisotropicDiffusion*` error.
 
 Edges:
 

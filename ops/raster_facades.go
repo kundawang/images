@@ -173,6 +173,17 @@ func UnsharpMaskRaster(src *raster.Image, radius, amount float64) (*raster.Image
 	return AsRaster(out), nil
 }
 
+// AnisotropicDiffusionRaster is the raster-typed façade for
+// AnisotropicDiffusion; it propagates AnisotropicDiffusion's error for an
+// invalid iteration count, lambda or kappa.
+func AnisotropicDiffusionRaster(src *raster.Image, iterations int, lambda, kappa float64) (*raster.Image, error) {
+	out, err := AnisotropicDiffusion(AsRGBA(src), iterations, lambda, kappa)
+	if err != nil {
+		return nil, err
+	}
+	return AsRaster(out), nil
+}
+
 // ConvolveRaster is the raster-typed façade for Convolve; it propagates
 // Convolve's error for a kernel with non-positive, even, or mismatched
 // dimensions.

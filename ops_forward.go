@@ -49,10 +49,14 @@ const (
 
 // The errors of [ops], under their names here.
 var (
-	ErrSkewAtLimit = ops.ErrSkewAtLimit
-	ErrSkewBlank   = ops.ErrSkewBlank
-	ErrSkewEmpty   = ops.ErrSkewEmpty
-	ErrSkewOptions = ops.ErrSkewOptions
+	ErrAnisotropicDiffusionEmpty      = ops.ErrAnisotropicDiffusionEmpty
+	ErrAnisotropicDiffusionIterations = ops.ErrAnisotropicDiffusionIterations
+	ErrAnisotropicDiffusionKappa      = ops.ErrAnisotropicDiffusionKappa
+	ErrAnisotropicDiffusionLambda     = ops.ErrAnisotropicDiffusionLambda
+	ErrSkewAtLimit                    = ops.ErrSkewAtLimit
+	ErrSkewBlank                      = ops.ErrSkewBlank
+	ErrSkewEmpty                      = ops.ErrSkewEmpty
+	ErrSkewOptions                    = ops.ErrSkewOptions
 )
 
 // AdjustBrightness forwards to [ops.AdjustBrightness], the codec-free implementation.
@@ -73,6 +77,16 @@ func AdjustContrast(img image.Image, factor float64) *image.RGBA {
 // AdjustContrastRaster forwards to [ops.AdjustContrastRaster], the codec-free implementation.
 func AdjustContrastRaster(src *raster.Image, factor float64) *raster.Image {
 	return ops.AdjustContrastRaster(src, factor)
+}
+
+// AnisotropicDiffusion forwards to [ops.AnisotropicDiffusion], the codec-free implementation.
+func AnisotropicDiffusion(img image.Image, iterations int, lambda, kappa float64) (*image.RGBA, error) {
+	return ops.AnisotropicDiffusion(img, iterations, lambda, kappa)
+}
+
+// AnisotropicDiffusionRaster forwards to [ops.AnisotropicDiffusionRaster], the codec-free implementation.
+func AnisotropicDiffusionRaster(src *raster.Image, iterations int, lambda, kappa float64) (*raster.Image, error) {
+	return ops.AnisotropicDiffusionRaster(src, iterations, lambda, kappa)
 }
 
 // AsRGBA forwards to [ops.AsRGBA], the codec-free implementation.

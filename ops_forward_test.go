@@ -49,6 +49,16 @@ func TestForwardersAreIdentity(t *testing.T) {
 	check("AdjustBrightnessRaster", []any{AdjustBrightnessRaster(ops.AsRaster(fwdImage()), 1)}, []any{ops.AdjustBrightnessRaster(ops.AsRaster(fwdImage()), 1)})
 	check("AdjustContrast", []any{AdjustContrast(fwdImage(), 1)}, []any{ops.AdjustContrast(fwdImage(), 1)})
 	check("AdjustContrastRaster", []any{AdjustContrastRaster(ops.AsRaster(fwdImage()), 1)}, []any{ops.AdjustContrastRaster(ops.AsRaster(fwdImage()), 1)})
+	{
+		a0, a1 := AnisotropicDiffusion(fwdImage(), 2, 0.2, 20)
+		b0, b1 := ops.AnisotropicDiffusion(fwdImage(), 2, 0.2, 20)
+		check("AnisotropicDiffusion", []any{a0, a1}, []any{b0, b1})
+	}
+	{
+		a0, a1 := AnisotropicDiffusionRaster(ops.AsRaster(fwdImage()), 2, 0.2, 20)
+		b0, b1 := ops.AnisotropicDiffusionRaster(ops.AsRaster(fwdImage()), 2, 0.2, 20)
+		check("AnisotropicDiffusionRaster", []any{a0, a1}, []any{b0, b1})
+	}
 	check("AsRGBA", []any{AsRGBA(ops.AsRaster(fwdImage()))}, []any{ops.AsRGBA(ops.AsRaster(fwdImage()))})
 	check("AsRaster", []any{AsRaster(fwdImage())}, []any{ops.AsRaster(fwdImage())})
 	{
