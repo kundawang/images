@@ -120,6 +120,12 @@ shape that maps onto vector registers.
   local min/max over a square element, matching `scipy.ndimage.grey_erosion`/
   `grey_dilation` bit-for-bit) and the derived `Open`/`Close`. Binary on 0/255.
 - Connected components, labelling, region properties.
+- **Harmonic inpainting (DONE)** — `HarmonicInpaint(img, mask, InpaintOptions)`
+  fills a masked thin defect with the Laplace solution over the masked pixels
+  only, leaving every unmasked pixel byte for byte: the reason to prefer it to
+  a blur is that a blur smooths the real detail beside a scratch. Gauss-Seidel
+  to a tolerance or an iteration bound, with the outcome returned as an
+  `InpaintStatus` (iterations, largest final change, converged).
 - Histograms (`kernels.Histogram` exists) and histogram equalisation.
 
 ### Performance

@@ -142,6 +142,24 @@ Morphology (grayscale square element, also binary on 0/255 images):
 - `images.Erode(img, r)` / `images.Dilate(img, r)` — local min / max
 - `images.Open(img, r)` / `images.Close(img, r)` — erode→dilate / dilate→erode
 
+Repair:
+
+- `images.HarmonicInpaint(img, mask, images.InpaintOptions{})` — fill the
+  masked pixels of a scratch or blemish with the harmonic (Laplace) surface
+  joining the pixels around them, and copy every unmasked pixel through byte
+  for byte — unlike a blur, which would soften the details beside the defect.
+  Each masked R, G and B value satisfies `4u = left + right + up + down`;
+  neighbours outside the image are omitted (zero-flux at the border), so a
+  scratch running off the edge is continued flat rather than pulled toward an
+  invented value. The mask may be any image: a pixel is masked when it is not
+  black, and only its width and height must match the image's. Alpha is never
+  solved or changed. Gauss-Seidel converges to `Tolerance` (default 1e-3) or
+  stops at `MaxIterations` (default 1000); the returned `images.InpaintStatus`
+  says which, with the sweep count and the last sweep's largest change, so a
+  bound-limited partial fill is never mistaken for the solution. A mask with no
+  known pixel is refused (`images.ErrInpaintNoKnown`), as are a wrongly sized
+  mask, an empty image and invalid limits; the input is not modified.
+
 Geometry:
 
 - `images.Resize(img, w, h, mode)` — `images.NearestNeighbor`, `images.Bilinear`,

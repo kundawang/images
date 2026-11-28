@@ -42,6 +42,11 @@
 // and grey_dilation) and the derived Open and Close. On binary 0/255 images
 // these reduce to ordinary binary morphology.
 //
+// HarmonicInpaint fills the pixels a binary mask marks with the harmonic
+// (Laplace) surface that joins the pixels around them, leaving every unmasked
+// pixel untouched — the scratch-repair tool, where a blur would destroy the
+// detail beside the defect.
+//
 // The operations are implemented in the codec-free subpackage
 // github.com/go-images/images/ops and forwarded here under the same names.
 // A program that only processes pixels should import ops: importing this

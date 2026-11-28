@@ -32,6 +32,12 @@ type SkewCriterion = ops.SkewCriterion
 // SkewOptions is [ops.SkewOptions].
 type SkewOptions = ops.SkewOptions
 
+// InpaintOptions is [ops.InpaintOptions].
+type InpaintOptions = ops.InpaintOptions
+
+// InpaintStatus is [ops.InpaintStatus].
+type InpaintStatus = ops.InpaintStatus
+
 // The constants of [ops], under their names here.
 const (
 	AdjacentDifference = ops.AdjacentDifference
@@ -49,10 +55,14 @@ const (
 
 // The errors of [ops], under their names here.
 var (
-	ErrSkewAtLimit = ops.ErrSkewAtLimit
-	ErrSkewBlank   = ops.ErrSkewBlank
-	ErrSkewEmpty   = ops.ErrSkewEmpty
-	ErrSkewOptions = ops.ErrSkewOptions
+	ErrInpaintEmpty   = ops.ErrInpaintEmpty
+	ErrInpaintMask    = ops.ErrInpaintMask
+	ErrInpaintNoKnown = ops.ErrInpaintNoKnown
+	ErrInpaintOptions = ops.ErrInpaintOptions
+	ErrSkewAtLimit    = ops.ErrSkewAtLimit
+	ErrSkewBlank      = ops.ErrSkewBlank
+	ErrSkewEmpty      = ops.ErrSkewEmpty
+	ErrSkewOptions    = ops.ErrSkewOptions
 )
 
 // AdjustBrightness forwards to [ops.AdjustBrightness], the codec-free implementation.
@@ -198,6 +208,11 @@ func Grayscale(img image.Image) *image.RGBA {
 // GrayscaleRaster forwards to [ops.GrayscaleRaster], the codec-free implementation.
 func GrayscaleRaster(src *raster.Image) *raster.Image {
 	return ops.GrayscaleRaster(src)
+}
+
+// HarmonicInpaint forwards to [ops.HarmonicInpaint], the codec-free implementation.
+func HarmonicInpaint(img image.Image, mask image.Image, opt InpaintOptions) (*image.RGBA, InpaintStatus, error) {
+	return ops.HarmonicInpaint(img, mask, opt)
 }
 
 // HSVToRGB forwards to [ops.HSVToRGB], the codec-free implementation.

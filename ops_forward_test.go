@@ -142,6 +142,13 @@ func TestForwardersAreIdentity(t *testing.T) {
 	}
 	check("Grayscale", []any{Grayscale(fwdImage())}, []any{ops.Grayscale(fwdImage())})
 	check("GrayscaleRaster", []any{GrayscaleRaster(ops.AsRaster(fwdImage()))}, []any{ops.GrayscaleRaster(ops.AsRaster(fwdImage()))})
+	{
+		m := image.NewGray(image.Rect(0, 0, 4, 4))
+		m.SetGray(1, 1, color.Gray{Y: 255})
+		a0, a1, a2 := HarmonicInpaint(fwdImage(), m, InpaintOptions{})
+		b0, b1, b2 := ops.HarmonicInpaint(fwdImage(), m, InpaintOptions{})
+		check("HarmonicInpaint", []any{a0, a1, a2}, []any{b0, b1, b2})
+	}
 	check("HSVToRGB", []any{HSVToRGB(fwdImage())}, []any{ops.HSVToRGB(fwdImage())})
 	check("HSVToRGBRaster", []any{HSVToRGBRaster(ops.AsRaster(fwdImage()))}, []any{ops.HSVToRGBRaster(ops.AsRaster(fwdImage()))})
 	check("Identity", []any{Identity()}, []any{ops.Identity()})
