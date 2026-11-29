@@ -120,6 +120,14 @@ shape that maps onto vector registers.
   local min/max over a square element, matching `scipy.ndimage.grey_erosion`/
   `grey_dilation` bit-for-bit) and the derived `Open`/`Close`. Binary on 0/255.
 - Connected components, labelling, region properties.
+- **Seed-region selection (DONE)** — `SelectRegion(img, seeds, SelectionOptions)`
+  grows a region from each seed by flood fill over colours within a per-channel
+  tolerance (four- or eight-connected), merging multiple seeds, and returns the
+  binary mask (in the input's Bounds) plus its minimal bounding box. Comparing
+  every candidate to its seed — never to the neighbour that admitted it — is
+  what keeps the fill from creeping across a gradient. This is the pixel
+  editor's magic wand: two same-coloured objects separated by an alien band are
+  one region only when both are seeded.
 - Histograms (`kernels.Histogram` exists) and histogram equalisation.
 
 ### Performance

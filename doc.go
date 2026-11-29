@@ -42,6 +42,13 @@
 // and grey_dilation) and the derived Open and Close. On binary 0/255 images
 // these reduce to ordinary binary morphology.
 //
+// SelectRegion is the pixel editor's magic wand: a flood fill from one or more
+// seed points that grows only into pixels connected to a seed through colours
+// within a configurable per-channel tolerance, four- or eight-connected. It
+// returns a binary mask with the input's Bounds and the minimal box around the
+// selection, so clicking either of two same-coloured objects separated by a
+// band of another colour selects that object alone.
+//
 // docs/perf.md reports honest go-images-vs-scikit-image/SciPy benchmarks and
 // correctness checks for the hot operations.
 package images

@@ -122,6 +122,20 @@ Morphology (grayscale square element, also binary on 0/255 images):
 - `images.Erode(img, r)` / `images.Dilate(img, r)` — local min / max
 - `images.Open(img, r)` / `images.Close(img, r)` — erode→dilate / dilate→erode
 
+Selection:
+
+- `images.SelectRegion(img, seeds, images.SelectionOptions{})` — the magic
+  wand: a flood fill from one or more seed points that reaches only pixels
+  *connected* to a seed through colours within `Tolerance` (per-channel,
+  including alpha; compared against the seed, so a gradient cannot leak without
+  bound), `FourConnected` (default) or `EightConnected`. Returns a binary
+  `Selection{Mask, Bounds}` whose mask has the input's Bounds (white = selected,
+  black = not) and whose Bounds is the minimal box around the selection. Fully
+  transparent pixels are one colour whatever stale RGB they store. Seeds out of
+  bounds, duplicates, an empty seed list and an empty image all give a defined
+  result, and several seeds merge their regions — so two same-coloured objects
+  split by a band of another colour stay separate for one seed and join for two.
+
 Geometry:
 
 - `images.Resize(img, w, h, mode)` — `images.NearestNeighbor`, `images.Bilinear`,
