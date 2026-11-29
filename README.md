@@ -108,6 +108,7 @@ Filters:
 - `images.Median(img, radius)` — square median (matches `scipy.ndimage.median_filter`, `mode="nearest"`)
 - `images.UnsharpMask(img, radius, amount)` — sharpen via `src + amount*(src − blur)` (matches `skimage.filters.unsharp_mask`)
 - `images.Sharpen(img)` — `UnsharpMask(img, 1.0, 1.0)`
+- `images.Deblock(img, images.DeblockOptions{BlockSize, Strength, OriginX, OriginY})` — attenuate JPEG-style 8×8 block seams: only low-amplitude jumps on block-grid boundaries with flat in-block neighbors are pulled toward their midpoint, so high-contrast real edges and transparent/silhouette boundaries stay crisp (H.264-style in-loop deblocking, per R/G/B channel; alpha preserved)
 
 Edges:
 
