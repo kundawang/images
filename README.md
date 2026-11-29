@@ -163,6 +163,18 @@ Geometry:
   (order 1); `mode` is `BorderConstant` (fill with `cval`) or `BorderEdge`.
   Build transforms with `images.Identity/Translation/Scaling/Rotation` and
   compose them with `.Then(...)`; invert with `.Invert()`.
+- `images.MeshWarp(img, src, dst, out, interp, mode, cval)` — local deformation
+  driven by a regular control grid (a mesh warp), for effects like stretching a
+  sticker region with a character's expression that a global affine cannot
+  express. `src` is a regular `images.Grid` of control points on the input
+  (build it with `images.RegularGrid(rect, cols, rows)`); `dst` is the matching
+  lattice of moved destination points. Each grid cell is split into two
+  triangles with an affine map, so the destination-to-source inverse is exact,
+  seams stay continuous, and moving one node changes only its incident cells.
+  An identity grid reproduces the input byte for byte. It reuses the same
+  `InterpNearest`/`InterpBilinear` sampling and `BorderConstant`/`BorderEdge`
+  rules as `Warp`; malformed or folded grids return an error without touching
+  the input, and an empty `out` yields an empty image.
 
 ### Example
 
