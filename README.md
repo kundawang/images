@@ -122,6 +122,18 @@ Morphology (grayscale square element, also binary on 0/255 images):
 - `images.Erode(img, r)` / `images.Dilate(img, r)` — local min / max
 - `images.Open(img, r)` / `images.Close(img, r)` — erode→dilate / dilate→erode
 
+Distance fields:
+
+- `images.SignedDistanceField(img, alphaThreshold)` — exact signed Euclidean
+  distance field of the alpha mask (`alpha > threshold` is inside): positive
+  inside, negative outside, distances between pixel centres (a diagonal step is
+  √2). `DistanceField.At(x, y)` reads a pixel and `DistanceField.Preview(lo, hi)`
+  renders the field as a grey image with `lo` black and `hi` white. Draw smooth,
+  scale-independent outlines from it instead of dilating the binary mask, whose
+  disk-shaped growth leaves visible staircases on curves.
+- `images.SignedDistanceFieldPreview(img, alphaThreshold, lo, hi)` — the two
+  steps as one call.
+
 Geometry:
 
 - `images.Resize(img, w, h, mode)` — `images.NearestNeighbor`, `images.Bilinear`,

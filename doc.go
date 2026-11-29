@@ -42,6 +42,12 @@
 // and grey_dilation) and the derived Open and Close. On binary 0/255 images
 // these reduce to ordinary binary morphology.
 //
+// SignedDistanceField turns an alpha mask into an exact signed Euclidean
+// distance field — positive inside the mask, negative outside, measured between
+// pixel centres — for drawing smooth outlines at any scale. DistanceField.At
+// reads a single pixel and DistanceField.Preview renders the field as an
+// interval-mapped grey image.
+//
 // docs/perf.md reports honest go-images-vs-scikit-image/SciPy benchmarks and
 // correctness checks for the hot operations.
 package images

@@ -119,6 +119,11 @@ shape that maps onto vector registers.
 - **Grayscale morphology (DONE)** — `Erode`/`Dilate` (separable per-channel
   local min/max over a square element, matching `scipy.ndimage.grey_erosion`/
   `grey_dilation` bit-for-bit) and the derived `Open`/`Close`. Binary on 0/255.
+- **Signed distance field (DONE)** — `SignedDistanceField` / `DistanceField`:
+  the exact Euclidean distance from every pixel to the nearest pixel across an
+  alpha-mask boundary (positive inside, negative outside), via a separable
+  Felzenszwalb–Huttenlocher transform in O(width·height). `Preview` renders an
+  interval-mapped grey image for scale-independent soft outlines.
 - Connected components, labelling, region properties.
 - Histograms (`kernels.Histogram` exists) and histogram equalisation.
 
