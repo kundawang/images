@@ -42,6 +42,14 @@
 // and grey_dilation) and the derived Open and Close. On binary 0/255 images
 // these reduce to ordinary binary morphology.
 //
+// For near-duplicate search it adds a perceptual fingerprint: Fingerprint
+// reduces an image to 64 bits (the signs of an 8×8 DCT of a 32×32 luminance
+// thumbnail), HammingDistance says how far apart two of them are, and
+// GrayThumbnail exposes the picture the bits are read from. The fingerprint is
+// normalised for scale, uniform brightness and a transparent background, and is
+// taken of the pixels as stored — see Fingerprint for the exact semantics and
+// the degenerate shapes it defines.
+//
 // docs/perf.md reports honest go-images-vs-scikit-image/SciPy benchmarks and
 // correctness checks for the hot operations.
 package images

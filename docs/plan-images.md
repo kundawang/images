@@ -119,6 +119,13 @@ shape that maps onto vector registers.
 - **Grayscale morphology (DONE)** — `Erode`/`Dilate` (separable per-channel
   local min/max over a square element, matching `scipy.ndimage.grey_erosion`/
   `grey_dilation` bit-for-bit) and the derived `Open`/`Close`. Binary on 0/255.
+- **Perceptual fingerprint (DONE)** — `Fingerprint` (64-bit DCT-luminance hash),
+  `HammingDistance`, and `GrayThumbnail` for inspection. Normalised for scale
+  (32×32 area-averaged thumbnail), uniform brightness (DC dropped, signs
+  against the median) and transparent backgrounds (composited over white); read
+  of the pixels as stored, so it is not rotation-invariant. Every degenerate
+  shape has a defined result. This is the near-duplicate primitive the library
+  was missing: byte comparison cannot see a rescale or a re-encode.
 - Connected components, labelling, region properties.
 - Histograms (`kernels.Histogram` exists) and histogram equalisation.
 

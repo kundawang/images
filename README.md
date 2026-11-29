@@ -88,6 +88,52 @@ fork's decode, and for a four-component JPEG that differs from `Decode` — the
 fork upsamples chroma the way libjpeg does. `Decode`'s standard-library path is
 untouched.
 
+### Near-duplicate detection
+
+A library re-scales, re-encodes and nudges the brightness of one picture as a
+matter of course, and every one of those changes every byte of its file. The
+perceptual fingerprint keeps only the low frequencies, so the same content lands
+on the same bits however it was stored, and a distance between two fingerprints
+says how far apart two pictures look rather than how their files were written.
+
+- `images.Fingerprint(img image.Image) images.PerceptualFingerprint` — a 64-bit
+  DCT-luminance fingerprint; the caller's pixels are not modified
+- `images.HammingDistance(a, b uint64) int` — differing bits, 0–64
+- `images.PerceptualFingerprint.Distance(other)` — the same, on the value
+- `images.PerceptualFingerprint.IsFlat()` — whether the picture was a flat field
+- `images.GrayThumbnail(img) *image.RGBA` — the 32×32 luminance thumbnail the
+  fingerprint is taken of, for seeing *why* two pictures do or do not match
+
+```go
+a, err := images.Load("one.png")
+b, err := images.Load("two.jpg") // the same stock photo, resized and re-encoded
+if d := images.Fingerprint(a).Distance(images.Fingerprint(b)); d <= 10 {
+    // near duplicate: the same content survived the rescale and re-encode
+}
+```
+
+The normalisation is stated, not defaulted. The fingerprint is taken of the
+pixels **as stored**, so it does not read an EXIF orientation tag — auto-orient
+with `LoadExifTranspose` first, because the transform is not rotation-invariant
+and a quarter turn moves it most of the way across the 64 bits. The image is
+reduced to a fixed 32×32 thumbnail by area averaging, so the fingerprint is of
+the picture and not its pixel grid, and a rescale does not move it. Brightness is
+normalised by dropping the DC coefficient and signing everything else against
+the median, so a uniform brightening or dimming of every channel leaves the
+signs where they were — provided it does not clip (a stretch that flattens
+whites or blacks changes the picture and moves the fingerprint) and provided it
+is *uniform* (a per-channel tint moves the luminance and can shift several
+bits). Alpha is composited over **white**, so a fully transparent pixel counts as
+white whatever colour bytes it stores and a cut-out matches the same cut-out
+flattened onto a white page.
+
+Every degenerate shape has a defined result rather than an error: a nil or
+zero-area image, a one-pixel image, a single row or column, and a fully
+transparent image all fingerprint as `images.FingerprintFlat` (bit 63 set, the
+rest clear); a non-zero `Bounds` is read in its own coordinate space. The
+distance does not adjust for the flat flag, so use `IsFlat` to tell a blank
+picture apart rather than reading a threshold into the number.
+
 Operations (each returns a new `*image.RGBA`):
 
 Point & colour:
